@@ -1,0 +1,48 @@
+{
+    "Main":{
+        "Title":"./Art/Titles/Main.png",
+        "Background":"./Art/Backgrounds/default.jpg",
+        "Layout":"Top Left & TopDown Buttons",
+        "Return":"No",
+        "Buttons":{
+            "Start":"./Art/Buttons/Start.png",
+            "Options":"./Art/Buttons/Options.png",
+            "Score":"./Art/Buttons/Score.png",
+            "Quit":"./Art/Buttons/Quit.png"
+        }
+    },
+    "Start":{
+        "Title":"./Art/Titles/Main.png",
+        "Layout":"Top Middle & Spread Buttons",
+        "Return":"Main",
+        "Buttons":{
+            "Desert":"./Art/Backgrounds/test.png",
+            "Old Town":"./Art/Backgrounds/test.png",
+            "Pub":"./Art/Backgrounds/test.png",
+            "Hideout":"./Art/Backgrounds/test.png"
+        }
+    },
+    "Options":{
+        "Title":"./Art/Titles/Main.png",
+        "Layout":"Top Right & Text + Space",
+        "Return":"Main",
+        "Inputs":[
+            "fps",
+            "screen_size"
+        ],
+        "Buttons":{
+            "Cancel":"./Art/Buttons/Confirm.png",
+            "Confirm":"./Art/Buttons/Confirm.png"
+        }
+    },
+    "Score":{
+        "Title":"./Art/Titles/Main.png",
+        "Layout":"Top Middle & Columns",
+        "Return":"Main",
+        "Columns":[
+            "Stage",
+            "Name",
+            "Time"
+        ]
+    }
+}
