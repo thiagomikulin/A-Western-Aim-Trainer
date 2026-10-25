@@ -15,6 +15,9 @@ class Image():
 
     def update(self):
         self.window.blit(self.image, (self.rect.x, self.rect.y))
+    
+    def mouse_colidiu(self,x,y):
+        return self.rect.collidepoint(x,y)
         
 class Button(Image):
     '''
