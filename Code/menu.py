@@ -113,6 +113,7 @@ class Menu():
 
         if self.retorno != 'No':
             if self.w_retorno.mouse_colidiu(x,y):
+                print(self.retorno)
                 self.screen_manager.trocar_tela(self.retorno)
         if len(self.buttons) > 0:
             for title, button in self.w_buttons.items():

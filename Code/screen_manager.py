@@ -1,6 +1,7 @@
 from Code.config import pygame, json
 from Code.menu import Menu
 from Code.game import Game
+from Code.interface import Cursor
 
 class ScreenManager():
     def __init__(self, size: tuple[int, int], title: str, menufile:str, gamefile:str, cursor_image:str):
@@ -15,8 +16,7 @@ class ScreenManager():
         self.pre_load()
 
         #Complementares - mouse
-        pygame.mouse.set_visible(False)
-        self.cursor_image = pygame.transform.scale(pygame.image.load(cursor_image), (self.screen.get_width() // 10, self.screen.get_height() // 10))
+        self.cursor = Cursor(self.screen, cursor_image, (0,0), (self.screen.get_width() // 10, self.screen.get_height() // 10))
         
 
     def pre_load(self):
@@ -116,8 +116,7 @@ class ScreenManager():
         elif self.current in self.levels:
             self.levels[self.current].update()
 
-        x_mouse, y_mouse = pygame.mouse.get_pos()
-        self.screen.blit(self.cursor_image, (x_mouse, y_mouse))
+        self.cursor.update()
 
     def event_handler(self, event):
         '''
