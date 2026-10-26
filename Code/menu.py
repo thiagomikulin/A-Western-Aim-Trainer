@@ -7,7 +7,6 @@ class Menu():
         self.screen_manager = screen_manager
         self.window = self.screen_manager.screen
         self.title = title
-        print(self.title)
         self.background = image
         self.layout = layout.split(' & ')
         self.retorno = retorno
@@ -17,6 +16,7 @@ class Menu():
         self.columns = columns
         self.load_items()
         self.can_click = False
+        self.enable_edit = False
         self.delay_click = fps // 2#pausa de 0.5 seg
         self.timer_click = 0
 
@@ -79,6 +79,20 @@ class Menu():
             pos_botao_y = self.window.get_height() // 6
             aumento_y = self.window.get_height() // 2.5
             size_button = (self.window.get_width() // 2.5, aumento_y - 20)
+
+        #TODO configure these layouts and button positions
+        elif self.layout[1] == 'Text + Space':
+            pos_botao_x = 0
+            aumento_x = 0
+            pos_botao_y = 0
+            aumento_y = 0
+            size_button = (0,0)
+        elif self.layout[1] == 'Columns':
+            pos_botao_x = 0
+            aumento_x = 0
+            pos_botao_y = 0
+            aumento_y = 0
+            size_button = (0,0)
         else:
             pos_botao_x = 0
             aumento_x = 0
@@ -119,4 +133,9 @@ class Menu():
             for title, button in self.w_buttons.items():
                 if button.mouse_colidiu(x,y):
                     self.screen_manager.trocar_tela(title)
+
+    def score(self, points, time):
+        self.enable_edit = True
+        print(f'O jogador marcou {points} pontos em {time} tempo')
+
 

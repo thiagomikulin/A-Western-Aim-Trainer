@@ -9,6 +9,8 @@ class Image():
     def __init__(self, window, image, position: tuple[int, int], size:tuple[int, int]):
         self.window = window
         self.image = pygame.transform.scale(pygame.image.load(image), size)
+        self.width = self.image.get_width()
+        self.height = self.image.get_height()
         self.rect = self.image.get_rect()
         self.rect.x = position[0]
         self.rect.y = position[1]
@@ -32,13 +34,11 @@ class Cursor(Image):
         super().__init__(window, image, position, size)
         pygame.mouse.set_visible(False)
 
-    #TODO fix mouse position to go in the middle (where the mouse really is)
     def update(self):
         x_mouse, y_mouse = pygame.mouse.get_pos()
-        self.rect.x = x_mouse
-        self.rect.y = y_mouse
-        self.window.blit(self.image, (self.rect.midtop, self.rect.midleft))
-        self.window.blit(self.image, (x_mouse, y_mouse))
+        self.rect.x = x_mouse - self.width // 2
+        self.rect.y = y_mouse - self.height // 2
+        super().update()
 
 class Text():
     def __init__(self, window, text, text_size, text_color, position: tuple[int,int]):

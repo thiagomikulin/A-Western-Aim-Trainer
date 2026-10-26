@@ -1,22 +1,28 @@
-from Code.config import pygame, json
+from Code.config import pygame, json, apply_config
 from Code.menu import Menu
 from Code.game import Game
 from Code.interface import Cursor
+from Code.DBProxy import DBProxy
 
 class ScreenManager():
-    def __init__(self, size: tuple[int, int], title: str, menufile:str, gamefile:str, cursor_image:str):
+    def __init__(self, size: tuple[int, int], fps, title: str, configfile:str, menufile:str, gamefile:str, dbfile:str, cursor_image:str):
         self.screen = pygame.display.set_mode(size)
+        self.width = self.screen.get_width()
+        self.height = self.screen.get_height()
         self.running = True
+        self.fps = fps
         pygame.display.set_caption(title)
         self.menufile = menufile
         self.gamefile = gamefile
+        self.configfile = configfile
+        self.dbproxy = DBProxy(dbfile)
         self.current = 'Main'
         self.menus = {}
         self.levels = {}
         self.pre_load()
 
         #Complementares - mouse
-        self.cursor = Cursor(self.screen, cursor_image, (0,0), (self.screen.get_width() // 10, self.screen.get_height() // 10))
+        self.cursor = Cursor(self.screen, cursor_image, (0,0), (self.width // 10, self.height // 10))
         
 
     def pre_load(self):
@@ -99,7 +105,7 @@ class ScreenManager():
         '''
 
         self.levels[level] = Game(
-            self.screen,
+            self,
             content['Background'],
             content['Positions']
         )
@@ -146,7 +152,23 @@ class ScreenManager():
         
 
     def trocar_tela(self, nova_tela):
+        #se for sair, running falso
         if nova_tela == 'Quit':
             self.running = False
+        #se a nova tela for de jogo, zera pontos e tempo
+        if nova_tela in self.levels:
+            self.levels[nova_tela].start()
+        #se estiver saindo da tela de jogo, marca pontuação
+        
         self.past = str(self.current)
         self.current = nova_tela
+
+    def score(self, points, time):
+        self.menus['Score'].score(points, time)
+
+    def reload_sm(self, fps, screen_size):
+        self.screen = pygame.display.set_mode(screen_size)
+        self.width = self.screen.get_width()
+        self.height = self.screen.get_height()
+        self.fps = fps
+        apply_config(self.configfile, fps, screen_size)
