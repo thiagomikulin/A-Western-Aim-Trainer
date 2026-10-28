@@ -1,5 +1,5 @@
 from Code.config import pygame, json, apply_config
-from Code.menu import Menu
+from Code.menu import Menu, Score
 from Code.game import Game
 from Code.interface import Cursor
 from Code.DBProxy import DBProxy
@@ -87,17 +87,31 @@ class ScreenManager():
             columns = []
 
         #Adição efetiva na lista
-        self.menus[menu] = Menu(
-            menu,
-            self,
-            title,
-            bg,
-            layout,
-            retorno,
-            buttons,
-            inputs,
-            columns
-        )
+        if menu == 'Score':
+            print('Registrou score')
+            self.menus[menu] = Score(
+                menu,
+                self,
+                title,
+                bg,
+                layout,
+                retorno,
+                buttons,
+                inputs,
+                columns
+            )
+        else:
+            self.menus[menu] = Menu(
+                menu,
+                self,
+                title,
+                bg,
+                layout,
+                retorno,
+                buttons,
+                inputs,
+                columns
+            )
 
     def add_level(self, level, content):
         '''
@@ -145,10 +159,25 @@ class ScreenManager():
 
         #Teclas do teclado
         if event.type == pygame.KEYDOWN:
+
+            #Pausar jogo
             if event.key == pygame.K_ESCAPE and self.current in self.levels:
                 self.levels[self.current].pause()
+
+            #Recarga da arma
             elif event.key == pygame.K_r and self.current in self.levels:
                 self.levels[self.current].reload_weapon()
+            
+            #Registros da tela de score
+            elif self.current == 'Score' and self.menus[self.current].enable_edit:
+                if event.key == pygame.K_RETURN:
+                    self.menus['Score'].save_score()
+                elif event.key == pygame.K_BACKSPACE:
+                    self.menus['Score'].p_name = self.menus['Score'].p_name[:-1]
+                else:
+                    self.menus['Score'].p_name += event.unicode
+                    print(self.menus['Score'].p_name)
+
         
 
     def trocar_tela(self, nova_tela):
@@ -158,13 +187,15 @@ class ScreenManager():
         #se a nova tela for de jogo, zera pontos e tempo
         if nova_tela in self.levels:
             self.levels[nova_tela].start()
-        #se estiver saindo da tela de jogo, marca pontuação
+        if nova_tela == 'Score':
+            self.menus['Score'].load_score()
+        
         
         self.past = str(self.current)
         self.current = nova_tela
 
-    def score(self, points, time):
-        self.menus['Score'].score(points, time)
+    def score(self, points, time, level):
+        self.menus['Score'].score(points, time, level)
 
     def reload_sm(self, fps, screen_size):
         self.screen = pygame.display.set_mode(screen_size)

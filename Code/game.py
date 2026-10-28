@@ -41,9 +41,8 @@ class Game():
         self.points = 0
 
     def update(self):
-
+        self.window.blit(self.background, (0,0))
         if not self.paused:
-            self.window.blit(self.background, (0,0))
             #Carregar inimigos da lista de inimigos
             for enemy in self.enemies:
                 enemy.update()
@@ -95,6 +94,12 @@ class Game():
 
     def check_end(self):
         if self.points >= self.goal:
+            self.screen_manager.score(self.points, self.time, self.screen_manager.current)
             self.screen_manager.trocar_tela('Score')
-            self.screen_manager.score(self.points, self.time)
+
+    def pause(self):
+        if self.paused:
+            self.paused = False
+        else:
+            self.paused = True
 

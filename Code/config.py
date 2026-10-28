@@ -1,6 +1,7 @@
 import pygame
 import json
 import time
+import datetime
 
 fps = 60
 screen_size = (700,700)
@@ -8,7 +9,9 @@ screen_size = (700,700)
 colors = {
     "black":(0,0,0),
     "white":(255,255,255),
-    "red":(255,0,0)
+    "red":(255,0,0),
+    "orange":(252,186,3),
+    "dark_orange":(196,152,31)
 }
 
 def apply_config(configfile, fps, screen_size):

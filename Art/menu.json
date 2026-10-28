@@ -26,10 +26,11 @@
         "Title":"./Art/Titles/Main.png",
         "Layout":"Top Right & Text + Space",
         "Return":"Main",
-        "Inputs":[
-            "fps",
-            "screen_size"
-        ],
+        "Inputs":{
+            "fps":[0,10,20,30,40,50,60],
+            "screen_size":[[1280,720],[1440,900],[1920,1080]],
+            "fullscreen":[true, false]
+        },
         "Buttons":{
             "Cancel":"./Art/Buttons/Confirm.png",
             "Confirm":"./Art/Buttons/Confirm.png"
@@ -40,9 +41,11 @@
         "Layout":"Top Middle & Columns",
         "Return":"Main",
         "Columns":[
-            "Stage",
             "Name",
-            "Time"
+            "Stage",
+            "Time",
+            "Points",
+            "Date"
         ]
     }
 }

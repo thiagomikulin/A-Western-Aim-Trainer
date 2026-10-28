@@ -8,18 +8,21 @@ class DBProxy():
                                    CREATE TABLE IF NOT EXISTS scores(
                                    id INTEGER PRIMARY KEY AUTOINCREMENT,
                                    name TEXT NOT NULL,
+                                   map TEXT NOT NULL,
                                    time INTEGER NOT NULL,
-                                   date TEXT NOT NULL)
+                                   points INTEGER NOT NULL,
+                                   date TEXT NOT NULL
+                                   )
                                 '''
                                 )
     def save(self, score_dict: dict):
         #Inserir no DB
-        self.connection.execute('INSERT INTO scores (name, time, date) VALUES (:name, :time, :date)', score_dict)
+        self.connection.execute('INSERT INTO scores (name, map, time, points, date) VALUES (:name, :map, :time, :points, :date)', score_dict)
         self.connection.commit()
 
-    def retrieve_top10(self) -> list:
+    def retrieve(self) -> list:
         #Retorna o top 10 dos resultados (os mais rápidos)
-        return self.connection.execute('SELECT * FROM scores ORDER BY time ASC LIMIT 10').fetchall()
+        return self.connection.execute('SELECT * FROM scores ORDER BY time').fetchall()
 
     def close(self):
         #Fechar conexão com DB
