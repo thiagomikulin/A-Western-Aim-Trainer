@@ -1,117 +1,94 @@
-from Code.config import pygame, json, apply_config
-from Code.menu import Menu, Score
-from Code.game import Game
-from Code.interface import Cursor
-from Code.DBProxy import DBProxy
+from source.dependencies.config import pygame, json, apply_config, load_json
+from source.dependencies.DBProxy import DBProxy
+
+from source.screen.screen import Screen
+
+from source.interface.cursor import Cursor
+
+from source.template import score, menu as m_menu
+from source.game.game import Game
 
 class ScreenManager():
-    def __init__(self, size: tuple[int, int], fps, title: str, configfile:str, menufile:str, gamefile:str, dbfile:str, cursor_image:str):
-        self.screen = pygame.display.set_mode(size)
-        self.width = self.screen.get_width()
-        self.height = self.screen.get_height()
+    def __init__(self, title: str, configfile:str, menufile:str, gamefile:str, dbfile:str, cursor_image:str):
+        '''
+        running - loop do jogo
+
+        configfile - arquivo com valores de fps e tamanho da tela
+        fps - frames do jogo (alterado por reload_sm)
+        size - tamanho da tela (alterado por reload_sm)
+        
+        screen - tela
+        clock - tick de fps do jogo
+        dbproxy - armazenamento de score do jogo
+
+        menufile - arquivo de posição do menu
+        gamefile - arquivo de posição do jogo
+
+        current - tela atual a carregar (começa pela main - menu)
+
+        menus - dicionário de menus a chamar (pelo nome do current)
+        levels - dicionário de fases a chamar (pelo nome do current)
+        '''
         self.running = True
-        self.fps = fps
-        pygame.display.set_caption(title)
+
+        self.configfile = configfile
+        self.fps = load_json(configfile)['fps']
+        self.size = load_json(configfile)['screen_size']
+
+        self.screen = Screen(title, self.size) #Já tem contido nele width e height, além da surface onde será feito o display
+        self.clock = pygame.time.Clock()
+        self.dbproxy = DBProxy(dbfile)
+
         self.menufile = menufile
         self.gamefile = gamefile
-        self.configfile = configfile
-        self.dbproxy = DBProxy(dbfile)
-        self.current = 'Main'
+
+        self.current = 'Main' #Tela na qual o jogo será iniciado
+
         self.menus = {}
         self.levels = {}
+        
         self.pre_load()
 
         #Complementares - mouse
-        self.cursor = Cursor(self.screen, cursor_image, (0,0), (self.width // 10, self.height // 10))
+        self.cursor = Cursor(self.screen, cursor_image, (0,0), (0.1, 0.1))
         
 
     def pre_load(self):
         '''
         Método responsável pelo carregamento do arquivo json, para carregar os conteúdos dos níveis
         '''
-        with open(self.menufile) as file:
-            content = json.load(file)
-            for menu, value in content.items():
-                self.add_menu(menu, value)
-        with open(self.gamefile) as file:
-            content = json.load(file)
-            for level, value in content.items():
-                self.add_level(level, value)
+        menu_content = load_json(self.menufile)
+        for menu, value in menu_content.items():
+            self.add_menu(menu, value)
+
+        game_content = load_json(self.gamefile)
+        for level, value in game_content.items():
+            self.add_level(level, value)
         
     def add_menu(self, menu, content):
         '''
         Método responsável por adicionar os menus à lista de menus, iterando sobre a lista retornada na função pre_load
         '''
 
-        #Validação de existência de título
-        if 'Title' in content:
-            title = content['Title']
-        else:
-            title = 'No'
-
-        #Validação de existência de background
-        if "Background" in content:
-            bg = content["Background"]
-        else:
-            bg = 'No'
-
-        #Validação de existência de layout
-        if 'Layout' in content:
-            layout = content['Layout']
-        else:
-            layout = 'No'
-
-        #Validação de existência de parâmetro de retorno
-        if "Return" in content:
-            retorno = content['Return']
-        else:
-            retorno = 'No'
-
-        #Validação de existência de botões
-        if "Buttons" in content:
-            buttons = content["Buttons"]
-        else:
-            buttons = []
-
-
-        #Validação de existência de inputs
-        if "Inputs" in content:
-            inputs = content["Inputs"]
-        else:
-            inputs = []
-
-        #Validação de existência de colunas
-        if "Columns" in content:
-            columns = content["Columns"]
-        else:
-            columns = []
-
         #Adição efetiva na lista
         if menu == 'Score':
             print('Registrou score')
-            self.menus[menu] = Score(
-                menu,
-                self,
-                title,
-                bg,
-                layout,
-                retorno,
-                buttons,
-                inputs,
-                columns
+            self.menus[menu] = score.Score(
+                screen_manager=self,
+                title=content['Title'],
+                previous=content["Previous"],
+                background=content['Background'],
+                elements=content['Elements']
             )
         else:
-            self.menus[menu] = Menu(
-                menu,
-                self,
-                title,
-                bg,
-                layout,
-                retorno,
-                buttons,
-                inputs,
-                columns
+            self.menus[menu] = m_menu.Menu(
+                screen_manager=self,
+                title=content['Title'],
+                previous=content["Previous"],
+                background=content['Background'],
+                elements=content['Elements']
             )
+        print(f'Terminou de carregar {menu}')
 
     def add_level(self, level, content):
         '''
@@ -123,6 +100,7 @@ class ScreenManager():
             content['Background'],
             content['Positions']
         )
+        print(f'Terminou de carregar {level}')
 
     def update(self):
         '''
@@ -137,6 +115,9 @@ class ScreenManager():
             self.levels[self.current].update()
 
         self.cursor.update()
+
+    def tick(self):
+        self.clock.tick(self.fps)
 
     def event_handler(self, event):
         '''
@@ -189,7 +170,6 @@ class ScreenManager():
             self.levels[nova_tela].start()
         if nova_tela == 'Score':
             self.menus['Score'].load_score()
-        
         
         self.past = str(self.current)
         self.current = nova_tela

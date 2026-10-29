@@ -1,12 +1,12 @@
-from Code.config import pygame, fps, colors, time
-from Code.enemy import Enemy
-from Code.interface import Image, Text
+from source.dependencies.config import pygame, fps, colors, time
+from source.game.enemy import Enemy
+from source.interface import text as m_text, image
 
 class Game():
     def __init__(self, screen_manager, background, positions: list):
         self.screen_manager = screen_manager
         self.window = self.screen_manager.screen
-        self.background = pygame.transform.scale(pygame.image.load(background), (self.window.get_width(), self.window.get_height()))
+        self.background = pygame.transform.scale(pygame.image.load(background), (self.window.width, self.window.height))
         self.positions = positions
         self.enemies = []
         self.covers = []
@@ -21,10 +21,10 @@ class Game():
         self.cur_time = time.time()
         self.time = round(self.cur_time - self.start_time, 2)
         self.goal = 10
-        self.label_points = Text(self.window, f'Points: {self.points}/{self.goal}', 20, colors['black'], (10,10))
-        self.label_time = Text(self.window, f'Time: {self.time}', 20, colors['black'], (self.screen_manager.width - 150, 10))
-        self.label_reload = Text(self.window, 'Reload!!!', 20, colors['black'], (self.screen_manager.width // 2,self.screen_manager.height // 2))
-        self.label_reloading = Text(self.window, 'Reloading...', 20, colors['black'], (self.screen_manager.width // 2,self.screen_manager.height // 2))
+        self.label_points = m_text.Text(self.window, f'Points: {self.points}/{self.goal}', 20, colors['black'], (10,10))
+        self.label_time = m_text.Text(self.window, f'Time: {self.time}', 20, colors['black'], (self.window.width - 150, 10))
+        self.label_reload = m_text.Text(self.window, 'Reload!!!', 20, colors['black'], (self.window.width // 2,self.window.height // 2))
+        self.label_reloading = m_text.Text(self.window, 'Reloading...', 20, colors['black'], (self.window.width // 2,self.window.height // 2))
         self.time = 0
 
     def load_level(self):
@@ -32,7 +32,7 @@ class Game():
         #Carregar inimigos nas posições
         for position in self.positions:
             self.enemies.append(Enemy(self.window, "./Art/Enemies/test.jpeg", position, (0.1, 0.1)))
-            self.covers.append(Image(self.window, './Art/Backgrounds/test.png', position, (0.1, 0.1)))
+            self.covers.append(image.Image(self.window, './Art/Backgrounds/test.png', position, (0.1, 0.1)))
 
     def start(self):
         self.start_time = time.time()

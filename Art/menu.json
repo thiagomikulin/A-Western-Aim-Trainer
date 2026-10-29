@@ -1,51 +1,220 @@
 {
     "Main":{
-        "Title":"./Art/Titles/Main.png",
-        "Background":"./Art/Backgrounds/default.jpg",
-        "Layout":"Top Left & TopDown Buttons",
-        "Return":"No",
-        "Buttons":{
-            "Start":"./Art/Buttons/Start.png",
-            "Options":"./Art/Buttons/Options.png",
-            "Score":"./Art/Buttons/Score.png",
-            "Quit":"./Art/Buttons/Quit.png"
-        }
-    },
-    "Start":{
-        "Title":"./Art/Titles/Main.png",
-        "Layout":"Top Middle & Spread Buttons",
-        "Return":"Main",
-        "Buttons":{
-            "Desert":"./Art/Backgrounds/test.png",
-            "Old Town":"./Art/Backgrounds/test.png",
-            "Pub":"./Art/Backgrounds/test.png",
-            "Hideout":"./Art/Backgrounds/test.png"
-        }
-    },
-    "Options":{
-        "Title":"./Art/Titles/Main.png",
-        "Layout":"Top Right & Text + Space",
-        "Return":"Main",
-        "Inputs":{
-            "fps":[0,10,20,30,40,50,60],
-            "screen_size":[[1280,720],[1440,900],[1920,1080]],
-            "fullscreen":[true, false]
+
+        "Title":{
+            "Art":"./Art/Titles/Main.png",
+            "Position":[0.05, 0.05],
+            "Size":[0.4, 0.2]
         },
-        "Buttons":{
-            "Cancel":"./Art/Buttons/Confirm.png",
-            "Confirm":"./Art/Buttons/Confirm.png"
+
+        "Background":"./Art/Backgrounds/default.jpg",
+
+        "Previous":{
+            "Path":"No",
+            "Position":[0,0],
+            "Size":[0,0]
+        },
+
+        "Elements":{
+            "Div1":{
+                "Position":[0.5, 0.3],
+                "Size":[0.4, 0.6],
+                "Elements":{
+                    "Start":{
+                        "Type":"Button",
+                        "Art":"./Art/Buttons/Start.png",
+                        "Size":[1,0.25],
+                        "Position":[0, 0]
+                    },
+                    "Options":{
+                        "Type":"Button",
+                        "Art":"./Art/Buttons/Options.png",
+                        "Size":[1,0.25],
+                        "Position":[0,0.25]
+                    },
+                    "Score":{
+                        "Type":"Button",
+                        "Art":"./Art/Buttons/Score.png",
+                        "Size":[1,0.25],
+                        "Position":[0,0.5]
+                    },
+                    "Quit":{
+                        "Type":"Button",
+                        "Art":"./Art/Buttons/Quit.png",
+                        "Size":[1,0.25],
+                        "Position":[0,0.75]
+                    }
+                }
+            }
+        }
+
+    },
+
+
+    "Start":{
+
+        "Title":{
+            "Art":"./Art/Titles/Main.png",
+            "Position":[0.4,0.1],
+            "Size":[0.1,0.1]
+        },
+
+        "Background":"./Art/Backgrounds/default.jpg",
+
+        "Previous":{
+            "Path":"Main",
+            "Position":[0.1,0.1],
+            "Size":[0.1,0.1]
+        },
+        "Elements":{
+            "Div1":{
+                "Position":[0.1, 0.1],
+                "Size":[0.8, 0.8],
+                "Elements":{
+                    "Desert":{
+                        "Type":"Button",
+                        "Art":"./Art/Backgrounds/test.png",
+                        "Size":[0.4, 0.4],
+                        "Position":[0,0]
+                    },
+                    "Old Town":{
+                        "Type":"Button",
+                        "Art":"./Art/Backgrounds/test.png",
+                        "Size":[0.4, 0.4],
+                        "Position":[0.5,0]
+                    },
+                    "Pub":{
+                        "Type":"Button",
+                        "Art":"./Art/Backgrounds/test.png",
+                        "Size":[0.4, 0.4],
+                        "Position":[0,0.5]
+                    },
+                    "Hideout":{
+                        "Type":"Button",
+                        "Art":"./Art/Backgrounds/test.png",
+                        "Size":[0.4, 0.4],
+                        "Position":[0.5,0.5]
+                    }
+                }
+            }
         }
     },
+
+
+    "Options":{
+
+        "Title":{
+            "Art":"./Art/Titles/Main.png",
+            "Position":[0.4,0.1],
+            "Size":[0.1,0.1]
+        },
+
+        "Background":"./Art/Backgrounds/default.jpg",
+
+        "Previous":{
+            "Path":"Main",
+            "Position":[0.1,0.1],
+            "Size":[0.1,0.1]
+        },
+        "Elements":{
+            "Div1":{
+                "Position":[0.1,0.2],
+                "Size":[0.8,0.6],
+                "Elements":{
+                    "fps":{
+                        "Type":"Input",
+                        "Options":[0,10,20,30,40,50,60],
+                        "Size":[1, 0.3],
+                        "Position":[0,0]
+                    },
+                    "screen_size":{
+                        "Type":"Input",
+                        "Options":[[1280,720],[1440,900],[1920,1080]],
+                        "Size":[1,0.3],
+                        "Position":[0,0.3]
+                    },
+                    "fullscreen":{
+                        "Type":"Input",
+                        "Options":[true, false],
+                        "Size":[1,0.3],
+                        "Position":[0,0.6]
+                    }
+                }
+            },
+            "Div2":{
+                "Position":[0.1,0.8],
+                "Size":[0.8, 0.1],
+                "Elements":{
+                    "Cancel":{
+                        "Type":"Button",
+                        "Art":"./Art/Buttons/Confirm.png",
+                        "Size":[0.5,1],
+                        "Position":[0,0]
+                    },
+                    "Confirm":{
+                        "Type":"Button",
+                        "Art":"./Art/Buttons/Confirm.png",
+                        "Size":[0.5,1],
+                        "Position":[0.5,0]
+                    }
+                }
+            }
+        }
+    },
+
+
     "Score":{
-        "Title":"./Art/Titles/Main.png",
-        "Layout":"Top Middle & Columns",
-        "Return":"Main",
-        "Columns":[
-            "Name",
-            "Stage",
-            "Time",
-            "Points",
-            "Date"
-        ]
+
+        "Title":{
+            "Art":"./Art/Titles/Score.png",
+            "Position":[0.3, 0.1],
+            "Size":[0.4, 0.1]
+        },
+
+        "Background":"./Art/Backgrounds/default.jpg",
+
+        "Previous":{
+            "Path":"Main",
+            "Position":[0.1,0.1],
+            "Size":[0.1, 0.1]
+        },
+        "Elements":{
+            "Column Name":{
+                "Position":[0.1,0.8],
+                "Size":[0.8,0.1],
+                "Elements":{
+                    "name":{
+                        "Type":"Column",
+                        "Text":"Name",
+                        "Size":[0.2,1],
+                        "Position":[0,0]
+                    },
+                    "stage":{
+                        "Type":"Column",
+                        "Text":"Stage",
+                        "Size":[0.2,1],
+                        "Position":[0.2,0]
+                    },
+                    "time":{
+                        "Type":"Column",
+                        "Text":"Time",
+                        "Size":[0.2,1],
+                        "Position":[0.4,0]
+                    },
+                    "points":{
+                        "Type":"Column",
+                        "Text":"Points",
+                        "Size":[0.2,1],
+                        "Position":[0.6,0]
+                    },
+                    "date":{
+                        "Type":"Column",
+                        "Text":"Date",
+                        "Size":[0.2,1],
+                        "Position":[0.8,0]
+                    }
+                }
+            }
+        }
     }
 }

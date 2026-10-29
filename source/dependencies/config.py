@@ -21,3 +21,7 @@ def apply_config(configfile, fps, screen_size):
     }
     with open(configfile) as configfile:
         content = json.dump(configs)
+
+def load_json(filename):
+    with open(filename) as file:
+        return json.load(file)
