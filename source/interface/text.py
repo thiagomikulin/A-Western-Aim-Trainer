@@ -1,10 +1,9 @@
 from source.dependencies.config import pygame
-from source.interface.div import Div
 
 class Text():
     def __init__(self, parent_surface, text, text_size, text_color, position: tuple[int,int]):
         self.parent_surface = parent_surface
-        self.is_in_div = type(self.parent_surface) == Div
+        self.is_in_div = str(self.parent_surface) == 'Div'
         self.text_size = text_size
         self.text_color = text_color
         self.text = text

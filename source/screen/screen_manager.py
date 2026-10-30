@@ -78,7 +78,7 @@ class ScreenManager():
                 title=content['Title'],
                 previous=content["Previous"],
                 background=content['Background'],
-                elements=content['Elements']
+                elements=content['Elements'],
             )
         else:
             self.menus[menu] = m_menu.Menu(

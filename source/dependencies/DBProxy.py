@@ -15,6 +15,7 @@ class DBProxy():
                                    )
                                 '''
                                 )
+        self.connection.row_factory = lambda cursor, row:{col[0]:row[i] for i, col in enumerate(cursor.description)}
     def save(self, score_dict: dict):
         #Inserir no DB
         self.connection.execute('INSERT INTO scores (name, map, time, points, date) VALUES (:name, :map, :time, :points, :date)', score_dict)

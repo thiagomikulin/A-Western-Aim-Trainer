@@ -44,7 +44,7 @@ class Div(pygame.Surface):
 
 
     def __str__(self):
-        return self.title
+        return 'Div'
 
     def update(self):
         self.parent_surface.surf.blit(self, (self.rect.x, self.rect.y))

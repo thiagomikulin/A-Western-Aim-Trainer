@@ -12,7 +12,8 @@ colors = {
     "white":(255,255,255),
     "red":(255,0,0),
     "orange":(252,186,3),
-    "dark_orange":(196,152,31)
+    "dark_orange":(196,152,31),
+    "gray":(211,211,211)
 }
 
 def apply_config(configfile, fps, screen_size):

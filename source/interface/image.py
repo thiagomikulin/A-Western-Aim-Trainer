@@ -1,5 +1,5 @@
 from source.dependencies.config import pygame
-from source.interface.div import Div
+
 
 class Image():
     '''
@@ -7,7 +7,7 @@ class Image():
     '''
     def __init__(self, parent_surface, image, position: tuple[int, int], size:tuple[int, int]):
         self.parent_surface = parent_surface
-        self.is_in_div = type(self.parent_surface) == Div
+        self.is_in_div = str(self.parent_surface) == 'Div'
         if self.is_in_div:
             size = (size[0] * parent_surface.size[0], size[1] * parent_surface.size[1])
             position = (position[0] * parent_surface.size[0], position[1] * parent_surface.size[1])

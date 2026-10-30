@@ -1,3 +1,4 @@
+from source.interface.scoreline import ScoreLine
 from source.template.menu import Menu
 from source.dependencies.config import datetime
 
@@ -5,6 +6,7 @@ class Score(Menu):
     def __init__(self, screen_manager, title, background, elements, previous):
         super().__init__(screen_manager, title, background, elements, previous)
         self.enable_edit = False
+        self.score_list = []
         self.p_name = ''
         self.p_points = 0
         self.p_time = 0
@@ -33,5 +35,27 @@ class Score(Menu):
         self.sm.dbproxy.save(dict_score)
 
     def load_score(self):
-        self.scorelist = self.sm.dbproxy.retrieve()
-        print(self.scorelist)
+        self.score_list = self.sm.dbproxy.retrieve()
+        print(self.score_list)
+        self.load_elements()
+
+    def load_elements(self):
+        for score in range(0, len(self.score_list)):
+            self.elements['Scores'].elements[self.score_list[score]['id']] = ScoreLine(
+                parent_surface=self.elements['Scores'],
+                score_dict = self.score_list[score],
+                position=self.elements_list['Scores']['Elements']['scoreline']['Position'],
+                size=self.elements_list['Scores']['Elements']['scoreline']['Size'],
+                increase=self.elements_list['Scores']['Elements']['scoreline']['Increase'],
+                index=score
+            )
+
+# for score in self.score_list:
+#             self.elements['Scores'].elements[score['id']] = ScoreLine(
+#                 parent_surface=self.elements['Scores'],
+#                 score_dict = self.score_list[score['id']-1],
+#                 position=self.elements_list['Scores']['Elements']['scoreline']['Position'],
+#                 size=self.elements_list['Scores']['Elements']['scoreline']['Size'],
+#                 increase=self.elements_list['Scores']['Elements']['scoreline']['Increase'],
+#                 index=score['id']-1
+#             )
