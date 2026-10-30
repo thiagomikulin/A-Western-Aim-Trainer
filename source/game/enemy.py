@@ -8,6 +8,17 @@ class Enemy(Image):
         self.rect = self.image.get_rect()
         self.rect.x = position[0] * self.parent_surface.width
         self.rect.y = position[1] * self.parent_surface.height
+        self.target_y = self.rect.y - size[1] * self.parent_surface.height
+        self.original_y = self.rect.y
+
+    def enable_shootable(self):
+        self.rect.y = self.target_y
+        print(self.rect.y)
+
+    def disable_shootable(self):
+        self.rect.y = self.original_y
+        print(self.rect.y)
+
 
 class Cover(Image):
     def __init__(self, window, image, position, size):

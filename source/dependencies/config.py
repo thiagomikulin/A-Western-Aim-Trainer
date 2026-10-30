@@ -2,6 +2,7 @@ import pygame
 import json
 import time
 import datetime
+from random import randint
 
 fps = 60
 screen_size = (700,700)

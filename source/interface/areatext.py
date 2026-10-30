@@ -12,6 +12,9 @@ class AreaText(area.Area):
         )
         self.text = m_text.Text(parent_surface, text, text_size, text_color, (self.position[0] + (self.size[0] // 6), self.position[1] + (self.size[1] // 6)))
 
+    def __str__(self):
+        return 'AreaText'
+
     def update(self):
         super().update()
         self.text.update(self.text.text)

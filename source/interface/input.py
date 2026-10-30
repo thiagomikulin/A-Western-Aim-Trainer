@@ -23,5 +23,11 @@ class Input():
         )
         self.options = options
 
+    def __str__(self):
+        return 'Input'
+
     def update(self):
         self.label.update()
+
+    def mouse_colidiu(self, x,y):
+        return self.label.mouse_colidiu(x,y)

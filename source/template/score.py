@@ -30,8 +30,8 @@ class Score(Menu):
             "points":self.p_points,
             "date":datetime.datetime.today().strftime('%Y-%m-%d')
         }
-        self.screen_manager.dbproxy.save(dict_score)
+        self.sm.dbproxy.save(dict_score)
 
     def load_score(self):
-        self.scorelist = self.screen_manager.dbproxy.retrieve()
+        self.scorelist = self.sm.dbproxy.retrieve()
         print(self.scorelist)

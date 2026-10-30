@@ -130,13 +130,21 @@ class ScreenManager():
 
         #Botões do mouse
         if event.type == pygame.MOUSEBUTTONDOWN:
+            x,y = event.pos
             if event.button == 1:
                 print('Botão Esquerdo')
-                x,y = event.pos
                 if self.current in self.menus:
                     self.menus[self.current].click(x,y)
                 elif self.current in self.levels:
                     self.levels[self.current].shoot(x,y)
+            #Roll do mouse - up
+            elif event.button == 4:
+                if self.current in self.menus:
+                    self.menus[self.current].scroll_up(x,y)
+            #Roll do mouse - down
+            elif event.button == 5:
+                if self.current in self.menus:
+                    self.menus[self.current].scroll_down(x,y)
 
         #Teclas do teclado
         if event.type == pygame.KEYDOWN:
@@ -155,6 +163,7 @@ class ScreenManager():
                     self.menus['Score'].save_score()
                 elif event.key == pygame.K_BACKSPACE:
                     self.menus['Score'].p_name = self.menus['Score'].p_name[:-1]
+                    print(self.menus['Score'].p_name)
                 else:
                     self.menus['Score'].p_name += event.unicode
                     print(self.menus['Score'].p_name)
@@ -162,10 +171,12 @@ class ScreenManager():
         
 
     def trocar_tela(self, nova_tela):
+        print('ativou trocar tela')
         #se for sair, running falso
         if nova_tela == 'Quit':
             self.running = False
         #se a nova tela for de jogo, zera pontos e tempo
+        print(nova_tela)
         if nova_tela in self.levels:
             self.levels[nova_tela].start()
         if nova_tela == 'Score':

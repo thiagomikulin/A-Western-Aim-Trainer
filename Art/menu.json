@@ -68,7 +68,7 @@
         },
         "Elements":{
             "Div1":{
-                "Position":[0.1, 0.1],
+                "Position":[0.1, 0.2],
                 "Size":[0.8, 0.8],
                 "Elements":{
                     "Desert":{
@@ -117,7 +117,7 @@
             "Size":[0.1,0.1]
         },
         "Elements":{
-            "Div1":{
+            "Properties":{
                 "Position":[0.1,0.2],
                 "Size":[0.8,0.6],
                 "Elements":{
@@ -180,38 +180,50 @@
         },
         "Elements":{
             "Column Name":{
-                "Position":[0.1,0.8],
+                "Position":[0.1,0.2],
                 "Size":[0.8,0.1],
                 "Elements":{
                     "name":{
-                        "Type":"Column",
+                        "Type":"Column Name",
                         "Text":"Name",
                         "Size":[0.2,1],
                         "Position":[0,0]
                     },
                     "stage":{
-                        "Type":"Column",
+                        "Type":"Column Name",
                         "Text":"Stage",
                         "Size":[0.2,1],
                         "Position":[0.2,0]
                     },
                     "time":{
-                        "Type":"Column",
+                        "Type":"Column Name",
                         "Text":"Time",
                         "Size":[0.2,1],
                         "Position":[0.4,0]
                     },
                     "points":{
-                        "Type":"Column",
+                        "Type":"Column Name",
                         "Text":"Points",
                         "Size":[0.2,1],
                         "Position":[0.6,0]
                     },
                     "date":{
-                        "Type":"Column",
+                        "Type":"Column Name",
                         "Text":"Date",
                         "Size":[0.2,1],
                         "Position":[0.8,0]
+                    }
+                }
+            },
+            "Scores":{
+                "Position":[0.1,0.2],
+                "Size":[0.8,0.1],
+                "Elements":{
+                    "scoreline":{
+                        "Type":"Score Line",
+                        "Size":[1,0.2],
+                        "Position":[0,0],
+                        "Increase":[0,0.2]
                     }
                 }
             }

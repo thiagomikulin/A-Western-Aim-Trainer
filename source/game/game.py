@@ -1,4 +1,4 @@
-from source.dependencies.config import pygame, fps, colors, time
+from source.dependencies.config import pygame, fps, colors, time, randint
 from source.game.enemy import Enemy
 from source.interface import text as m_text, image
 
@@ -13,6 +13,7 @@ class Game():
         self.paused = False
         self.load_level()
         self.ammo = 6
+        self.total_ammo = 6
         self.reload_time = fps #1 Seg para recarregar
         self.current_reload = 0
         self.reloading = False
@@ -22,6 +23,7 @@ class Game():
         self.time = round(self.cur_time - self.start_time, 2)
         self.goal = 10
         self.label_points = m_text.Text(self.window, f'Points: {self.points}/{self.goal}', 20, colors['black'], (10,10))
+        self.label_ammo = m_text.Text(self.window, f'Ammo: {self.ammo}/{self.total_ammo}', 20, colors['black'], (10,30))
         self.label_time = m_text.Text(self.window, f'Time: {self.time}', 20, colors['black'], (self.window.width - 150, 10))
         self.label_reload = m_text.Text(self.window, 'Reload!!!', 20, colors['black'], (self.window.width // 2,self.window.height // 2))
         self.label_reloading = m_text.Text(self.window, 'Reloading...', 20, colors['black'], (self.window.width // 2,self.window.height // 2))
@@ -39,9 +41,11 @@ class Game():
         self.cur_time = time.time()
         self.time = round(self.cur_time -self.start_time, 2)
         self.points = 0
+        self.ammo = self.total_ammo
+        self.reposition_enemy()
 
     def update(self):
-        self.window.blit(self.background, (0,0))
+        self.window.surf.blit(self.background, (0,0))
         if not self.paused:
             #Carregar inimigos da lista de inimigos
             for enemy in self.enemies:
@@ -52,6 +56,7 @@ class Game():
             self.cur_time = time.time()
             self.time = round(self.cur_time - self.start_time, 2)
             self.label_points.update(f'Points: {self.points}/{self.goal}')
+            self.label_ammo.update(f'Ammo: {self.ammo}/{self.total_ammo}')
             self.label_time.update(f'Time: {self.time}')
             #Alerta de munição
             self.check_ammo()
@@ -69,10 +74,14 @@ class Game():
             pass #Impedir o tiro
         else:
             self.ammo -= 1
+            #Impede o jogador de "ganhar ponto" ao acertar um cover de inimigo
+            for cover in self.covers:
+                if cover.mouse_colidiu(x,y):
+                    self.points -= 1
             for enemy in self.enemies:
                 if enemy.mouse_colidiu(x,y):
                     self.points += 1
-                    print(self.points)
+            self.reposition_enemy()
 
     def check_ammo(self):
         if self.ammo == 0:
@@ -102,4 +111,14 @@ class Game():
             self.paused = False
         else:
             self.paused = True
+
+    def reposition_enemy(self):
+        enemy_to_shoot = randint(0, len(self.enemies) - 1)
+        for enemy in self.enemies:
+            enemy.disable_shootable()
+        print(enemy_to_shoot)
+        self.enemies[enemy_to_shoot].enable_shootable()
+
+
+
 

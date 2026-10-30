@@ -59,10 +59,11 @@ class Menu():
 
         if self.previous != 'No':
             self.previous = Button(
-                self.screen, 
-                './Art/Buttons/Return.png', 
-                self.previous['Position'], 
-                self.previous['Size']
+                parent_surface=self.screen, 
+                title=self.previous['Path'],
+                image='./Art/Buttons/Return.png', 
+                position=self.previous['Position'], 
+                size=self.previous['Size']
             )
 
         #---------------
@@ -79,6 +80,7 @@ class Menu():
                 if values['Type'] == "Button":
                     div.elements[element] = Button(
                         parent_surface=div,
+                        title=element,
                         image=values['Art'],
                         position=values['Position'],
                         size=values['Size']
@@ -91,6 +93,20 @@ class Menu():
                         size=values['Size'],
                         position=values['Position']
                         )
+                elif values['Type'] == "Column Name":
+                    div.elements[element] = AreaText(
+                        parent_surface=div,
+                        color=colors['orange'],
+                        border_color=colors['dark_orange'],
+                        border_width=2,
+                        size=values['Size'],
+                        position=values['Position'],
+                        text=values['Text'],
+                        text_size=40,
+                        text_color=colors['black']
+                    )
+
+            div.check_elements_end()
             self.elements[block] = div
 
                 
@@ -107,10 +123,23 @@ class Menu():
     def click(self, x, y):
 
         if self.previous.mouse_colidiu(x,y):
-            self.screen_manager.trocar_tela(self.previous.title)
-        #TODO fix mouse collision with new divs
-        for title, button in self.elements.elements.items():
-            if button.mouse_colidiu(x,y):
-                self.screen_manager.trocar_tela(title)
+            self.sm.trocar_tela(self.previous.title)
+        for div_name, div in self.elements.items():
+            for title, element in self.elements[div_name].elements.items():
+                #Os valores de x e y tem que ser proporcionais à posição dos elementos na surface (TESTE)
+                if element.mouse_colidiu(x - div.rect.x,y - div.rect.y):
+                    print('colidiu')
+                    self.sm.trocar_tela(title)
                     
 
+    #TODO make both work with score menu
+    def scroll_up(self,x,y):
+        for div in self.elements.values():
+            if div.mouse_colidiu(x,y):
+                div.scroll_up()
+
+
+    def scroll_down(self,x,y):
+        for div in self.elements.values():
+            if div.mouse_colidiu(x,y):
+                div.scroll_down()
