@@ -183,47 +183,53 @@
                 "Position":[0.1,0.2],
                 "Size":[0.8,0.1],
                 "Elements":{
+                    "id":{
+                        "Type":"Column Name",
+                        "Text":"ID",
+                        "Size":[0.166666667,1],
+                        "Position":[0,0]
+                    },
                     "name":{
                         "Type":"Column Name",
                         "Text":"Name",
-                        "Size":[0.2,1],
-                        "Position":[0,0]
+                        "Size":[0.166666667,1],
+                        "Position":[0.166666667,0]
                     },
                     "stage":{
                         "Type":"Column Name",
                         "Text":"Stage",
-                        "Size":[0.2,1],
-                        "Position":[0.2,0]
+                        "Size":[0.166666667,1],
+                        "Position":[0.333333334,0]
                     },
                     "time":{
                         "Type":"Column Name",
                         "Text":"Time",
-                        "Size":[0.2,1],
-                        "Position":[0.4,0]
+                        "Size":[0.166666667,1],
+                        "Position":[0.500000001,0]
                     },
                     "points":{
                         "Type":"Column Name",
                         "Text":"Points",
-                        "Size":[0.2,1],
-                        "Position":[0.6,0]
+                        "Size":[0.166666667,1],
+                        "Position":[0.666666668,0]
                     },
                     "date":{
                         "Type":"Column Name",
                         "Text":"Date",
-                        "Size":[0.2,1],
-                        "Position":[0.8,0]
+                        "Size":[0.166666667,1],
+                        "Position":[0.833333335,0]
                     }
                 }
             },
             "Scores":{
-                "Position":[0.1,0.2],
-                "Size":[0.8,0.7],
+                "Position":[0.1,0.3],
+                "Size":[0.8,0.6],
                 "Elements":{
                     "scoreline":{
-                        "Type":"Score Line",
-                        "Size":[1,0.2],
+                        "Type":"Score Column",
+                        "Size":[0.1666667,0.2],
                         "Position":[0,0],
-                        "Increase":[0,0.2]
+                        "Increase":[0.1666667,0.2]
                     }
                 }
             }
