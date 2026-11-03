@@ -162,11 +162,9 @@ class ScreenManager():
                 if event.key == pygame.K_RETURN:
                     self.menus['Score'].save_score()
                 elif event.key == pygame.K_BACKSPACE:
-                    self.menus['Score'].p_name = self.menus['Score'].p_name[:-1]
-                    print(self.menus['Score'].p_name)
+                    self.menus['Score'].remove_letter()
                 else:
-                    self.menus['Score'].p_name += event.unicode
-                    print(self.menus['Score'].p_name)
+                    self.menus['Score'].add_letter(event.unicode)
 
         
 
@@ -176,11 +174,12 @@ class ScreenManager():
         if nova_tela == 'Quit':
             self.running = False
         #se a nova tela for de jogo, zera pontos e tempo
-        print(nova_tela)
         if nova_tela in self.levels:
             self.levels[nova_tela].start()
         if nova_tela == 'Score':
             self.menus['Score'].load_score()
+        else:
+            self.menus['Score'].enable_edit = False
         
         self.past = str(self.current)
         self.current = nova_tela

@@ -21,7 +21,7 @@ class Area():
 
     def update(self):
         self.parent_surface.blit(self.border, (self.rect.x, self.rect.y))
-        self.parent_surface.blit(self.image, (self.position[0] + self.border_width, self.position[1] + self.border_width))
+        self.parent_surface.blit(self.image, (self.rect.x + self.border_width, self.rect.y + self.border_width))
 
     def mouse_colidiu(self,x,y):
         return self.rect.collidepoint(x,y)

@@ -19,27 +19,18 @@ class Div(pygame.Surface):
         self.rect.y = self.position[1]
         self.elements = {}
         self.scroll_start=0
+        self.cur_scroll=0
         self.scroll_end=0
+        self.can_scroll = True
         
-
+    #TODO review why the limit goes so far
     def check_elements_end(self):
         for value in self.elements.values():
+            print(value)
             if str(value) == 'Button':
-                self.scroll_end += value.height
+                self.scroll_end += value.height * self.parent_surface.height
             else:
-                self.scroll_end += value.size[1]
-
-
-    def add_elements(self, new_element:dict):
-        if self.title == 'Scores':
-            self.elements[new_element['id']]=ScoreLine(
-                parent_surface=self,
-                scores=new_element,
-                position=(
-                    self.elements_list['scoreline']['Position'][0] + self.elements_list['scoreline']['Increase'][0],
-                    self.elements_list['scoreline']['Position'][1] + self.elements_list['scoreline']['Increase'][1]
-                    )
-            )
+                self.scroll_end += value.size[1] * self.parent_surface.height
 
 
 
@@ -55,16 +46,22 @@ class Div(pygame.Surface):
     #Subir placar de score - diminuir rect.y de todos os elementos na div, até chegar no topo (self.cur_position = 0)
     def scroll_up(self):
         print('scroll up')
-        pass
-        #for element in self.elements.values():
-            #if 
+        if self.can_scroll:
+            for element in self.elements.values():
+                #Se for ScoreLine e o scroll atual for menor ou igual o comprimento total do placar
+                if str(element) == 'ScoreLine' and self.cur_scroll >= self.scroll_start:
+                    element.scroll_up()
+                    self.cur_scroll -= 15
 
     #Descer placar de score - aumentar rect.y de todos os elementos na div, até chegar no último elemento (self.cur_position = size[1] * len(score))
     def scroll_down(self):
         print('scroll down')
-        pass
-        #for element in self.elements.values():
-            #if 
+        if self.can_scroll:
+            for element in self.elements.values():
+                #Se for ScoreLine e o scroll atual for menor ou igual o comprimento total do placar
+                if str(element) == 'ScoreLine' and self.cur_scroll <= self.scroll_end + 30:
+                    element.scroll_down()
+                    self.cur_scroll += 15
 
     def mouse_colidiu(self,x,y):
         return self.rect.collidepoint(x,y)

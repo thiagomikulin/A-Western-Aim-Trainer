@@ -19,9 +19,18 @@ class Score(Menu):
 
         '''
         self.enable_edit = True
+        self.p_name = ''
         self.p_points = points
         self.p_time = time
         self.p_level = level
+        self.dict_score = {
+            'id':-1,
+            'name':'', 
+            'map':self.p_level, 
+            'time':self.p_time, 
+            'points': self.p_points, 
+            'date':datetime.datetime.today().strftime('%Y-%m-%d')
+        }
         print(f'O jogador marcou {points} pontos em {time} tempo na fase {level}')
 
     def save_score(self):
@@ -36,8 +45,17 @@ class Score(Menu):
 
     def load_score(self):
         self.score_list = self.sm.dbproxy.retrieve()
-        print(self.score_list)
+        if self.enable_edit:
+            self.score_list.append(self.dict_score)
+            self.score_list = sorted(self.score_list, key=lambda d:d['time'])
+            print(self.score_list)
+        else:
+            #se o jogador não salvou o nome, apaga da lista
+            index = next((i for i, score in enumerate(self.score_list) if score['id'] == -1), None)
+            if index:
+                self.score_list.pop(index)
         self.load_elements()
+
 
     def load_elements(self):
         for score in range(0, len(self.score_list)):
@@ -49,13 +67,14 @@ class Score(Menu):
                 increase=self.elements_list['Scores']['Elements']['scoreline']['Increase'],
                 index=score
             )
+            print(self.elements['Scores'].elements)
+        self.elements['Scores'].check_elements_end()
 
-# for score in self.score_list:
-#             self.elements['Scores'].elements[score['id']] = ScoreLine(
-#                 parent_surface=self.elements['Scores'],
-#                 score_dict = self.score_list[score['id']-1],
-#                 position=self.elements_list['Scores']['Elements']['scoreline']['Position'],
-#                 size=self.elements_list['Scores']['Elements']['scoreline']['Size'],
-#                 increase=self.elements_list['Scores']['Elements']['scoreline']['Increase'],
-#                 index=score['id']-1
-#             )
+    def remove_letter(self):
+        self.p_name = self.p_name[:-1]
+        self.elements['Scores'].elements[-1].score['name'].new_text = self.p_name
+
+
+    def add_letter(self, letter):
+        self.p_name += letter
+        self.elements['Scores'].elements[-1].score['name'].new_text = self.p_name

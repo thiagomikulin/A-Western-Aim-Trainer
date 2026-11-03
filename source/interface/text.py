@@ -9,6 +9,7 @@ class Text():
         self.text = text
         self.label = pygame.font.Font('./Art/Font/Minecraft.ttf', text_size).render(text, True, text_color)
         self.position = position
+        self.rect = self.label.get_rect(topleft=position)
 
     def update(self, new_text=''):
         if self.text != new_text and new_text != '':
@@ -16,6 +17,6 @@ class Text():
             self.label = pygame.font.Font('./Art/Font/Minecraft.ttf', self.text_size).render(self.text, True, self.text_color)
 
         if self.is_in_div:
-            self.parent_surface.blit(self.label, self.position)
+            self.parent_surface.blit(self.label, (self.rect.x, self.rect.y))
         else:
-            self.parent_surface.surf.blit(self.label, self.position)
+            self.parent_surface.surf.blit(self.label, (self.rect.x, self.rect.y))

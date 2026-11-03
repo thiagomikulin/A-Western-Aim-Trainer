@@ -4,6 +4,7 @@ from source.interface.button import Button
 from source.interface.div import Div
 from source.interface.input import Input
 from source.interface.image import Image
+from source.interface.scoreline import ScoreLine
 
 class Menu():
     def __init__(self, screen_manager, title, background, elements, previous='No'):
@@ -132,7 +133,6 @@ class Menu():
                     self.sm.trocar_tela(title)
                     
 
-    #TODO make both work with score menu
     def scroll_up(self,x,y):
         for div in self.elements.values():
             if div.mouse_colidiu(x,y):

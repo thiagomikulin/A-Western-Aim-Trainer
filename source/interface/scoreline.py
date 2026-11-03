@@ -8,11 +8,14 @@ class ScoreLine():
         self.parent_surface = parent_surface
         self.score_dict = score_dict
         self.index=index
-        self.elements_size=size
+        self.size=size
         self.base_position = position
         self.increase = increase
         self.score = {}
         self.create_score()
+
+    def __str__(self):
+        return 'ScoreLine'
     
     def create_score(self):
         column_index=0
@@ -32,7 +35,7 @@ class ScoreLine():
                 color=colors['white'],
                 border_color=colors['gray'],
                 border_width=2,
-                size=(self.elements_size[0], self.elements_size[1]),
+                size=(self.size[0], self.size[1]),
                 position=(self.base_position[0]+(self.increase[0]*column_index), self.base_position[1]+(self.increase[1]*self.index)), #base + (aumento*indice)
                 text=str(score_text),
                 text_size=text_size,
@@ -47,3 +50,13 @@ class ScoreLine():
 
     def mouse_colidiu(self,x,y):
         pass
+
+    def scroll_up(self):
+        for element in self.score.values():
+            print('Fez o Scroll Up')
+            element.rect.y += 15
+
+    def scroll_down(self):
+        for element in self.score.values():
+            print('Fez o Scroll')
+            element.rect.y -= 15
